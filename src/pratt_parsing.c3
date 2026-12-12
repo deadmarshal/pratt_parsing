@@ -6,17 +6,19 @@ import pratt_parsing::ast;
 fn void? run_line(Parser* parser, scanner::Scanner* scanner, String line)
 {
 	scanner.tokens.clear();
-  scanner.i = 0;
+	scanner.i = 0;
 	scanner.j = 0;
 	scanner::scan(scanner, line);
 
-	Expression* expr = parser::parse(parser, scanner, 0.0)!;
-	defer expr.free(parser.allocator);
 	if (scanner::more(scanner))
 	{
 		io::eprintfn("Unexpected token: %s", scanner::peek(scanner));
 		return;
 	}
+
+	Expression* expr = parser::parse(parser, scanner, 0.0)!;
+	defer expr.free(parser.allocator);
+
 	io::printfn("%s => %d", line, expr.eval(&parser.vars)!);
 }
 
