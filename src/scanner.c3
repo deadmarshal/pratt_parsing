@@ -25,8 +25,6 @@ fn void free(Scanner* self)
 
 fn void scan(Scanner* self, String source)
 {
-	self.i = 0;
-	self.j = 0;
 	while (self.i < source.len)
 	{
 		char c = source[self.i];

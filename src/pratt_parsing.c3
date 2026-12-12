@@ -6,6 +6,8 @@ import pratt_parsing::ast;
 fn void? run_line(Parser* parser, scanner::Scanner* scanner, String line)
 {
 	scanner.tokens.clear();
+  scanner.i = 0;
+	scanner.j = 0;
 	scanner::scan(scanner, line);
 
 	Expression* expr = parser::parse(parser, scanner, 0.0)!;
